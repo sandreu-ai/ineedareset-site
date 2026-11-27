@@ -45,8 +45,8 @@ const adminJs = readFileSync('assets/admin.js', 'utf8');
 const required = [
   'Reset your garage. Reclaim your space.',
   'kdfWc9XF68KHtR1sByh8',
-  'privacy.html',
-  'terms.html',
+  'privacy',
+  'terms',
   'Before / after proof',
   'storage & organization upgrades',
   'Reset the space. Then make it easier to keep.',
@@ -54,15 +54,15 @@ const required = [
   'LocalBusiness',
   'FAQPage',
   'Garage reset questions, answered before you ask for a quote.',
-  'gallery.html',
-  'faq.html',
-  'waxahachie-garage-reset.html',
-  'midlothian-garage-reset.html',
-  'red-oak-garage-reset.html',
-  'ovilla-garage-reset.html',
-  'ennis-garage-reset.html',
-  'garage-reset-vs-junk-removal.html',
-  'garage-reset-vs-professional-organizer.html',
+  'gallery',
+  'faq',
+  'waxahachie-garage-reset',
+  'midlothian-garage-reset',
+  'red-oak-garage-reset',
+  'ovilla-garage-reset',
+  'ennis-garage-reset',
+  'garage-reset-vs-junk-removal',
+  'garage-reset-vs-professional-organizer',
 ];
 for (const text of required) {
   if (!index.includes(text) && !sitemap.includes(text) && !faqPage.includes(text)) throw new Error(`Missing required text: ${text}`);
@@ -78,7 +78,7 @@ if (!adminApi.includes('verifySession(req)')) throw new Error('Gallery upload AP
 if (!saveApi.includes('verifySession(req)')) throw new Error('Gallery save API must verify admin session.');
 if (!adminApi.includes('BLOB_READ_WRITE_TOKEN') || !saveApi.includes('BLOB_READ_WRITE_TOKEN')) throw new Error('Gallery APIs must require blob storage configuration before writes.');
 if (!adminPage.includes('Privacy check before publishing')) throw new Error('Admin gallery manager must include customer-photo privacy warning.');
-if (!pricingPage.includes('What affects the cost of a garage reset?') || !pricingPage.includes('FAQPage') || !sitemap.includes('garage-reset-pricing.html')) throw new Error('Pricing guide must be published with FAQ schema and sitemap coverage.');
+if (!pricingPage.includes('What affects the cost of a garage reset?') || !pricingPage.includes('FAQPage') || !sitemap.includes('https://ineedareset.co/garage-reset-pricing</loc>')) throw new Error('Pricing guide must be published with FAQ schema and sitemap coverage.');
 if (!adminJs.includes('Move up') || !adminPage.includes('Save gallery order')) throw new Error('Admin page must include gallery reordering controls.');
 if (!readFileSync('robots.txt', 'utf8').includes('Disallow: /admin.html')) throw new Error('Admin page must be noindexed/disallowed.');
 if (!readFileSync('llms.txt', 'utf8').includes('Garage reset vs junk removal')) throw new Error('llms.txt must include expanded AEO answer pages.');
