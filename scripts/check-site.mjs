@@ -67,13 +67,14 @@ const required = [
 for (const text of required) {
   if (!index.includes(text) && !sitemap.includes(text) && !faqPage.includes(text)) throw new Error(`Missing required text: ${text}`);
 }
-const banned = ['Photos link, if available', 'What needs to be cleaned out?', '6a1f571c2b348da0f75c1cf7', 'chat-widget/loader.js', '+121****3435'];
+const banned = ['Photos link, if available', 'What needs to be cleaned out?', '6a1f571c2b348da0f75c1cf7', '+121****3435'];
 for (const file of files.filter(file => file.endsWith('.html') || file.endsWith('.js') || file.endsWith('.xml') || file.endsWith('.txt'))) {
   const text = readFileSync(file, 'utf8');
   for (const phrase of banned) {
     if (text.includes(phrase)) throw new Error(`Banned wording still present in ${file}: ${phrase}`);
   }
 }
+if (!index.includes('data-widget-id="6b1dbd4b0101dca0e480099a"') || !index.includes('https://widgets.leadconnectorhq.com/chat-widget/loader.js')) throw new Error('RESET website chat widget embed missing.');
 if (!adminApi.includes('verifySession(req)')) throw new Error('Gallery upload API must verify admin session.');
 if (!saveApi.includes('verifySession(req)')) throw new Error('Gallery save API must verify admin session.');
 if (!adminApi.includes('BLOB_READ_WRITE_TOKEN') || !saveApi.includes('BLOB_READ_WRITE_TOKEN')) throw new Error('Gallery APIs must require blob storage configuration before writes.');
