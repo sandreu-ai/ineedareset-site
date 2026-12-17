@@ -146,9 +146,9 @@ nav a:hover::after { transform: scaleX(1); }
 .hero-copy-focused { align-self: center; }
 .hero-actions-focused .button { min-width: min(100%, 220px); }
 .hero-proof-compact { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 720px; }
-.hero-copy h1,
+.hero-copy h2,
 .section h2 { margin: 0; color: var(--white); text-transform: uppercase; letter-spacing: -0.075em; line-height: 0.88; text-wrap: balance; text-shadow: 0 20px 45px rgba(0,0,0,0.38); }
-.hero-copy h1 { max-width: 940px; font-size: clamp(3.35rem, 7.8vw, 7.8rem); }
+.hero-copy h2 { max-width: 940px; font-size: clamp(3.35rem, 7.8vw, 7.8rem); }
 .section h2 { font-size: clamp(2.35rem, 4.7vw, 4.9rem); }
 .eyebrow { margin: 0 0 16px; color: var(--reset-red-hot); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.2em; font-weight: 1000; }
 .hero-lede { max-width: 820px; margin: 26px 0 0; color: #f5f7f6; font-size: clamp(1.12rem, 1.75vw, 1.34rem); line-height: 1.56; }
@@ -317,6 +317,11 @@ nav a:hover::after { transform: scaleX(1); }
 .add-on-caveat { padding: 18px 20px; border-radius: 22px; color: #363a3c; line-height: 1.55; font-weight: 850; border-left: 6px solid var(--reset-red); }
 .add-on-caveat strong { color: var(--reset-red-dark); }
 .quote-section { align-items: stretch; }
+.quote-first { padding-top: clamp(20px, 3vw, 42px); scroll-margin-top: 105px; }
+.quote-first .quote-copy { position: static; }
+.quote-first h1 { margin: 0; color: var(--white); text-transform: uppercase; letter-spacing: -0.065em; line-height: 0.98; font-size: clamp(2.3rem, 4.6vw, 4.8rem); text-wrap: balance; }
+.quote-first .quote-copy > p:not(.eyebrow) { margin: 18px 0 0; }
+.quote-first .form-card { min-height: 860px; }
 .quote-copy { position: sticky; top: 110px; align-self: start; }
 .service-area,
 .quote-phone { padding: 16px 18px; border-radius: 18px; background: linear-gradient(135deg, var(--white), var(--steel-light)); color: var(--charcoal) !important; font-weight: 900; border-left: 5px solid var(--reset-red); }
@@ -439,7 +444,11 @@ footer a,
   .nav-cta { display: none; }
   .mobile-sticky-quote { display: flex; }
   .mobile-secondary-cta { display: none; }
-  .hero-copy h1 { font-size: 3.05rem; }
+  .hero-copy h2 { font-size: 3.05rem; }
+  .quote-first { padding-top: 20px; }
+  .quote-first .quote-copy { padding: 18px; }
+  .quote-first h1 { font-size: 2.1rem; }
+  .quote-first .quote-copy > p:not(.eyebrow) { display: none; }
   .hero-lede { font-size: 1.05rem; }
   .button { width: 100%; }
   .hero-logo-card { border-radius: 16px; }

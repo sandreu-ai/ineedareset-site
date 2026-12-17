@@ -43,7 +43,7 @@ const saveApi = readFileSync('api/gallery-save.js', 'utf8');
 const adminPage = readFileSync('admin.html', 'utf8');
 const adminJs = readFileSync('assets/admin.js', 'utf8');
 const required = [
-  'Reset your garage. Reclaim your space.',
+  'Get your garage reset quote.',
   'kdfWc9XF68KHtR1sByh8',
   'privacy',
   'terms',
@@ -67,6 +67,8 @@ const required = [
 for (const text of required) {
   if (!index.includes(text) && !sitemap.includes(text) && !faqPage.includes(text)) throw new Error(`Missing required text: ${text}`);
 }
+if (index.indexOf('id="quote"') > index.indexOf('class="hero"') || index.indexOf('id="quote"') < 0) throw new Error('Quote form must appear before the hero.');
+if ((index.match(/id="quote"/g) || []).length !== 1 || (index.match(/data-form-id="kdfWc9XF68KHtR1sByh8"/g) || []).length !== 1) throw new Error('Homepage must contain exactly one quote section and embedded form.');
 const banned = ['Photos link, if available', 'What needs to be cleaned out?', '6a1f571c2b348da0f75c1cf7', '+121****3435'];
 for (const file of files.filter(file => file.endsWith('.html') || file.endsWith('.js') || file.endsWith('.xml') || file.endsWith('.txt'))) {
   const text = readFileSync(file, 'utf8');
